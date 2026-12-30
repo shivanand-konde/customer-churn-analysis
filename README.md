@@ -4,7 +4,7 @@ A portfolio project exploring customer churn using Python, SQL, and machine lear
 
 ## Project status
 
-**Starter structure and baseline workflows are published.** The repository contains data preparation and profiling scripts, SQL queries, and baseline model training. Model performance and business findings should be reported only after running the analysis on the documented dataset.
+**Starter structure and baseline workflows are published.** The repository contains data preparation and profiling scripts, an exploratory-analysis notebook, SQL queries, and baseline model training. Model performance and business findings should be reported only after running the analysis on the documented dataset.
 
 ## Objectives
 
@@ -32,7 +32,8 @@ customer-churn-analysis/
 │   ├── processed/           # Prepared dataset (kept out of Git)
 │   └── README.md            # Dataset source and attribution
 ├── notebooks/
-│   └── README.md            # Planned notebook sections
+│   ├── customer_churn_eda.ipynb
+│   └── README.md
 ├── sql/
 │   ├── churn_analysis.sql
 │   └── telco_churn_analysis.sql
@@ -74,7 +75,7 @@ For detailed Windows and VS Code instructions, see [START_HERE.md](START_HERE.md
 
    `python src/train_model.py --data data/processed/customer_churn_prepared.csv --target Churn`
 
-The model script compares Logistic Regression and Random Forest on a stratified holdout split. It selects a model by F1 and writes measured metrics, the selected model, and confusion-matrix charts under `reports/`. Review precision, recall, F1, and ROC-AUC together rather than relying on accuracy alone.
+The model script compares Logistic Regression and Random Forest on a stratified holdout split. It selects a model by F1 and writes measured metrics and the selected model under `reports/`, plus confusion-matrix charts under `reports/figures/`. Review precision, recall, F1, and ROC-AUC together rather than relying on accuracy alone.
 
 ## Dataset
 
@@ -84,17 +85,20 @@ This project uses the IBM Telco Customer Churn sample dataset for educational an
 
 Import `data/processed/customer_churn_prepared.csv` into a PostgreSQL table named `customers`, then use [sql/telco_churn_analysis.sql](sql/telco_churn_analysis.sql). The general starter queries are also available in [sql/churn_analysis.sql](sql/churn_analysis.sql). Adjust identifiers if your import process changes column names.
 
+## Notebook
+
+Open [notebooks/customer_churn_eda.ipynb](notebooks/customer_churn_eda.ipynb) in VS Code or Jupyter and run the cells from top to bottom after preparing the dataset.
+
 ## Important data and results note
 
 No measured model accuracy, verified business finding, or production-ready prediction capability is claimed in this starter version. Model metrics are specific to the dataset and test split and should be validated before any business use. Do not upload private, confidential, or customer-identifiable information.
 
 ## Planned next steps
 
-- Complete exploratory data analysis and visualisations.
+- Run the notebook and complete exploratory data analysis.
 - Validate and interpret the SQL results.
 - Review class balance, feature leakage, and model metrics.
 - Add an evidence-based business report and recommendations.
-- Add a notebook presenting the full end-to-end analysis.
 
 ## Author
 
