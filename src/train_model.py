@@ -41,6 +41,7 @@ from sklearn.preprocessing import LabelEncoder, OneHotEncoder, StandardScaler
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "data" / "raw" / "customer_churn.csv"
 REPORTS_DIR = ROOT / "reports"
+FIGURES_DIR = REPORTS_DIR / "figures"
 TARGET_CANDIDATES = ("churn", "exited", "ischurn", "is_churn")
 
 
@@ -169,6 +170,7 @@ def main() -> int:
         }
 
         REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+        FIGURES_DIR.mkdir(parents=True, exist_ok=True)
         results = {}
         fitted = {}
 
@@ -213,7 +215,7 @@ def main() -> int:
             )
             ax.set_title(f"{name.replace('_', ' ').title()} — test set")
             fig.tight_layout()
-            fig.savefig(REPORTS_DIR / f"{name}_confusion_matrix.png", dpi=150)
+            fig.savefig(FIGURES_DIR / f"{name}_confusion_matrix.png", dpi=150)
             plt.close(fig)
 
         best_name = max(results, key=lambda key: results[key]["f1"])
@@ -244,6 +246,7 @@ def main() -> int:
             )
         print(f"Selected model by F1: {best_name}")
         print(f"Saved metrics and model artifacts in: {REPORTS_DIR}")
+        print(f"Saved confusion-matrix charts in: {FIGURES_DIR}")
         return 0
 
     except (OSError, pd.errors.ParserError, UnicodeDecodeError, ValueError) as exc:
