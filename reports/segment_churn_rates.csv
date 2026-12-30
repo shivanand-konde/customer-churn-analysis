@@ -1,0 +1,15 @@
+segment,customers,churned,churn_rate_percent,feature
+Month-to-month,3875,1655,42.70967741935484,Contract
+One year,1473,166,11.269517990495586,Contract
+Two year,1695,48,2.831858407079646,Contract
+DSL,2421,459,18.95910780669145,InternetService
+Fiber optic,3096,1297,41.89276485788114,InternetService
+No,1526,113,7.404980340760157,InternetService
+Bank transfer (automatic),1544,258,16.709844559585495,PaymentMethod
+Credit card (automatic),1522,232,15.243101182654403,PaymentMethod
+Electronic check,2365,1071,45.28541226215645,PaymentMethod
+Mailed check,1612,308,19.106699751861044,PaymentMethod
+No,2872,469,16.33008356545961,PaperlessBilling
+Yes,4171,1400,33.565092304003834,PaperlessBilling
+Female,3488,939,26.920871559633024,gender
+Male,3555,930,26.160337552742618,gender

@@ -21,4 +21,4 @@ The project attributes the sample to IBM and does not claim that it represents a
 
 ## Preparation
 
-The preparation script removes the customer identifier, converts `TotalCharges` to numeric values, removes exact duplicate rows, and writes a separate prepared file to `data/processed/customer_churn_prepared.csv`. The raw download is left unchanged.
+The preparation script converts `TotalCharges` to numeric values, validates the IBM target values, and writes a separate prepared file to `data/processed/customer_churn_prepared.csv`. It deduplicates by `customerID`, not by feature values. Exact repeated IDs are removed; duplicate IDs with conflicting feature rows are rejected. Distinct customer records with identical feature values remain in the prepared data. The customer identifier is removed from the prepared feature table. The raw download is left unchanged.

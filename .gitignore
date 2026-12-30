@@ -24,12 +24,30 @@ data/processed/*
 # Generated outputs
 reports/figures/*
 !reports/figures/.gitkeep
-reports/*.joblib
+!reports/figures/eda_*.png
+!reports/figures/logistic_regression_confusion_matrix.png
+!reports/figures/random_forest_confusion_matrix.png
+!reports/figures/roc_curves.png
+!reports/figures/threshold_analysis.png
+reports/figures/archive/
+reports/archive/
+
+# Model binaries
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.keras
+*.onnx
 
 # Secrets and local config
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.pfx
+*.p12
 
 # Editor / OS
 .vscode/
