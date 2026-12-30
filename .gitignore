@@ -24,6 +24,7 @@ data/processed/*
 # Generated outputs
 reports/figures/*
 !reports/figures/.gitkeep
+reports/*.joblib
 
 # Secrets and local config
 .env
